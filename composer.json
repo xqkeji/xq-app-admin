@@ -61,6 +61,6 @@
         "xqkeji/xq-res-admin-page":"^1.0",
         "xqkeji/xq-res-tab-form":"^1.0",
         "xqkeji/xq-app-base": "^1.0",
-        "phpmailer/phpmailer": "^6.9"
+        "phpmailer/phpmailer": "^7.0"
     }
 }
