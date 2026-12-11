@@ -1,0 +1,4 @@
+# 发布脚本与 git 钩子是 sh 执行的 shell 文件：本机 core.autocrlf=true，一旦按 CRLF 检出，
+# 行尾的 \r 就成了命令的一部分，钩子会报 "$\r: command not found" 而静默失效。故锁定 LF。
+*.sh text eol=lf
+.githooks/* text eol=lf

@@ -2,6 +2,12 @@
 基于新齐低代码开发框架的后台管理模块
 包括系统配置、管理员管理、角色管理等功能
 
+## 发布与 CHANGELOG
+
+- 发布走 `bin/release.sh`（开发工具，不参与包运行）：按提交记录生成 `CHANGELOG.md` 的版本段落 -> 提交 -> 打标签 -> 推送。不带参数即在最近标签上 patch +1（沿用它的 v 前缀写法）；`--dry-run` 只打印段落，`--regen` 按全部历史标签重建整份文件。
+- git 没有 pre-tag 钩子，能在建标签前中止的只有 reference-transaction（git>=2.34）。`.githooks/reference-transaction` 用的就是它：手工 `git tag <版本号>` 时，被标提交的 `CHANGELOG.md` 里找不到对应的 `## <版本号>` 段落就拒绝建标签，并提示改跑 `bin/release.sh <版本号>`。脚本首次运行会自动 `git config core.hooksPath .githooks`。
+- 提交标题的头一句就是 changelog 正文，写成「主题：做了什么；为什么」，`feat`/`fix`/`docs` 这类前缀会自动分组。
+
 ## 许可协议（双重授权）
 
 本项目采用**双重授权**模式，您可任选其一：
