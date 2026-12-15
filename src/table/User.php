@@ -9,6 +9,7 @@ class User extends Table
 		'@Id',
 		'@Username',
 		'@Fullname',
+		'@Email',
 		'@SwitchCheck',
 		[
 			'@Name',

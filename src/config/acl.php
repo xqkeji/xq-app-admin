@@ -52,6 +52,15 @@ return [
                 'change',
                 'b_delete',
             ],
+            'dept' => [
+                'add',
+                'edit',
+                'admin',
+                'delete',
+                'change',
+                'move',
+                'subnode',
+            ],
         ],
         'login' => [
             'user' => [
@@ -82,7 +91,7 @@ return [
             'captcha',
 			'emailcode',
 			'captchadata',
-			'captchacheck'
+			'captchacheck',
         ],
         'install' => [
             'index',

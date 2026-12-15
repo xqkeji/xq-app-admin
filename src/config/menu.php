@@ -24,6 +24,11 @@ return [
                 'icon' => 'bi bi-arrow-repeat',
             ],
             [
+                'url' => 'dept/admin',
+                'title' => '部门管理',
+                'icon' => 'bi bi-building',
+            ],
+            [
                 'url' => 'user/admin',
                 'title' => '管理员管理',
                 'icon' => 'bi bi-person-fill',

@@ -60,6 +60,8 @@
         "xqkeji/xq-res-admin-layout":"^1.0",
         "xqkeji/xq-res-admin-page":"^1.0",
         "xqkeji/xq-res-tab-form":"^1.0",
+		"xqkeji/xq-res-treegrid":"^1.0",
+		"xqkeji/xq-res-rows":"^1.0",
         "xqkeji/xq-app-base": "^1.0",
         "phpmailer/phpmailer": "^7.0"
     }
