@@ -17,9 +17,11 @@
 #   bin/release.sh --no-tag         只更新 CHANGELOG 并提交
 #   bin/release.sh --install-hooks  启用仓库内钩子（core.hooksPath=.githooks）
 #   bin/release.sh --allow-dirty    跳过"工作区必须干净"检查
+#   bin/release.sh --note=说明      指定标签附注；默认取本次段落里最新一条提交标题
 #
 # 段落内容来自 git log 的提交标题，因此提交信息的头一句就是 changelog 正文：
 # 写"主题：做了什么；为什么"，脚本按"："取主题、按"；"截首句，长说明不会灌进列表。
+# 标签附注同样取这个首句，写成 "v1.2.3: 说明"，与 git tag -n 的历史条目一致。
 # =============================================================================
 set -eu
 
@@ -32,7 +34,8 @@ die() {
 }
 
 usage() {
-	sed -n '3,26p' "$0" | sed 's/^# \{0,1\}//'
+	# 按注释块的收尾分隔线取范围，别写死行号：加一行用法就会把 set -eu 一起吐出来
+	sed -n '3,/^# =\{10,\}/{/^# =\{10,\}/d; s/^# \{0,1\}//; p}' "$0"
 }
 
 # ---- 参数 ----
@@ -43,6 +46,7 @@ DOTAG=1
 REGEN=0
 ALLOW_DIRTY=0
 HOOKS_ONLY=0
+NOTE=""
 for arg in "$@"; do
 	case "$arg" in
 	--dry-run) DRY=1 ;;
@@ -51,6 +55,8 @@ for arg in "$@"; do
 	--regen) REGEN=1 ;;
 	--allow-dirty) ALLOW_DIRTY=1 ;;
 	--install-hooks) HOOKS_ONLY=1 ;;
+	# 用 --note=说明 而非 --note 说明：下面的循环是 for arg in "$@"，吃不掉后一个参数
+	--note=*) NOTE="${arg#--note=}" ;;
 	-h | --help)
 		usage
 		exit 0
@@ -385,8 +391,25 @@ fi
 if git rev-parse -q --verify "refs/tags/$VER" >/dev/null; then
 	echo "[release] 标签 $VER 已存在，跳过创建"
 else
-	git tag -a "$VER" -m "$VER"
-	echo "[release] 已打标签 $VER"
+	# 附注取本次区间里最新一条提交的标题（段落按分组排，不能直接拿末行当最新）。
+	# --regen 时 $secdir/new 是整份 CHANGELOG、$range 也没赋值，故只在常规发布路径推导。
+	tag_note="$NOTE"
+	if [ -z "$tag_note" ] && [ "$REGEN" = 0 ]; then
+		# 此刻 HEAD 已是刚提交的 chore(release)，段落不收它，所以取最新一条非发布提交
+		newest=$(git log --no-merges --pretty='%h%x1f%s' $range 2>/dev/null |
+			awk -F'\037' '$2 !~ /^chore\(release\):/ { print $1; exit }')
+		if [ -n "$newest" ]; then
+			tag_note=$(grep -m1 -- "(\`${newest}\`)" "$secdir/new" 2>/dev/null |
+				sed -e 's/^- //' -e 's/ (`[0-9a-f]*`)$//' || true)
+		fi
+	fi
+	if [ -n "$tag_note" ]; then
+		git tag -a "$VER" -m "$VER: $tag_note"
+		echo "[release] 已打标签 $VER（附注：$tag_note）"
+	else
+		git tag -a "$VER" -m "$VER"
+		echo "[release] 已打标签 $VER（段落里没有可用标题）"
+	fi
 fi
 
 if [ "$PUSH" = 0 ]; then
