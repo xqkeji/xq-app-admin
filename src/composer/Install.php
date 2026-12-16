@@ -162,7 +162,9 @@ class Install
                     $manager->executeBulkWrite($database.'.admin_user', $bulk); 
                     echo "创建默认管理员账号：xqkeji,密码：xqkeji,请第一次登录系统后修改密码！\r\n";
                 }
-                
+
+                //初始化部门树
+                self::seedDept($manager,$database);
 
             }
             else
@@ -175,6 +177,68 @@ class Install
             throw new \Exception("the config file:\"$containerFile\" not exists!" , 404);
         }
         
+    }
+
+    //树字段按线上 admin_dept 的实测形态写死：根节点 right_value = 2 × 节点总数（含根），
+    //parent_id 是 _id 的十六进制字符串而不是 ObjectId；负责人/邮箱/电话等字段不写键，
+    //与线上没有这些字段的行同源，也不会把空串交给 src\event\Dept 的归一化钩子。
+    private static function seedDept(Manager $manager, string $database): void
+    {
+        $collection = 'admin_dept';
+        $rootId = '58514b454a495f524f4f5430';
+        //只在除根以外没有任何部门的库里播种，避免动已有站点的数据
+        $cmd = new Command([
+            'count' => $collection,
+            'query' => ['parent_id' => ['$ne' => '']]
+        ]);
+        $result = $manager->executeCommand($database, $cmd)->toArray();
+        if (!empty($result) && intval($result[0]->n) > 0)
+        {
+            echo "部门集合已有数据，跳过初始部门创建！\r\n";
+            return;
+        }
+        $rows = [
+            ['_id' => '58514b454a495f4445505431', 'name' => '技术部', 'parent_id' => $rootId, 'depth' => 1, 'left_value' => 2, 'right_value' => 7],
+            ['_id' => '58514b454a495f4445505432', 'name' => '开发部', 'parent_id' => '58514b454a495f4445505431', 'depth' => 2, 'left_value' => 3, 'right_value' => 4],
+            ['_id' => '58514b454a495f4445505433', 'name' => '设计部', 'parent_id' => '58514b454a495f4445505431', 'depth' => 2, 'left_value' => 5, 'right_value' => 6],
+            ['_id' => '58514b454a495f4445505434', 'name' => '行政部', 'parent_id' => $rootId, 'depth' => 1, 'left_value' => 8, 'right_value' => 9],
+        ];
+        $now = time();
+        $rightValue = 2 * (count($rows) + 1);
+        $bulk = new BulkWrite();
+        $cmd = new Command([
+            'count' => $collection,
+            'query' => ['_id' => new ObjectId($rootId)]
+        ]);
+        $result = $manager->executeCommand($database, $cmd)->toArray();
+        if (!empty($result) && intval($result[0]->n) > 0)
+        {
+            //脚手架建的根是 1..2，不撑开区间树查询会漏掉下面这些节点
+            $bulk->update(['_id' => new ObjectId($rootId)], ['$set' => ['right_value' => $rightValue, 'update_time' => $now]]);
+        }
+        else
+        {
+            $bulk->insert([
+                '_id' => new ObjectId($rootId),
+                'name' => 'XQKEJI_TREE_ROOT',
+                'parent_id' => '',
+                'depth' => 0,
+                'left_value' => 1,
+                'right_value' => $rightValue,
+                'create_time' => $now,
+                'update_time' => $now,
+            ]);
+        }
+        foreach ($rows as $row)
+        {
+            $row['_id'] = new ObjectId($row['_id']);
+            $row['status'] = 1;
+            $row['create_time'] = $now;
+            $row['update_time'] = $now;
+            $bulk->insert($row);
+        }
+        $manager->executeBulkWrite($database . '.' . $collection, $bulk);
+        echo "创建初始部门：技术部（下设开发部、设计部）、行政部！\r\n";
     }
     
 }

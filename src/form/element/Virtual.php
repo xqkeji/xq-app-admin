@@ -3,12 +3,13 @@ namespace xqkeji\app\admin\form\element;
 
 use xqkeji\app\base\form\element\SwitchCheck;
 
-class IsVirtual extends SwitchCheck
+class Virtual extends SwitchCheck
 {
-    protected $name = 'is_virtual';
+    protected $name = 'virtual';
     protected $text = '虚拟部门';
+    protected $defaultValue = 0;
 	protected $attrs = [
-        'value' => 0,
+        'value' => 1,
         'class' => 'form-check-input',
     ];
 }

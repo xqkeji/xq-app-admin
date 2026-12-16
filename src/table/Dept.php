@@ -12,6 +12,10 @@ class Dept extends TreegridTable
     protected $el = [
         '@Id',
         '~NameDept',
+        '~LeaderDept',
+        '~PhoneDept',
+        '@Email',
+        '~VirtualDept',
         '@Status',
         '~EditDeleteDept',
     ];

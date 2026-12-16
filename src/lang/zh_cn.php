@@ -193,7 +193,9 @@ return [
 	'admin dept admin failed' => '加载部门管理列表失败',
 	'admin module dept auth' => '部门管理',
 	'admin phone name' => '电话',
-	'admin is_virtual name' => '虚拟部门',
+	'admin virtual name' => '虚拟部门',
 	'admin leader name' => '负责人',
+	'admin dept virtual yes' => '是',
+	'admin dept virtual no' => '否',
 	'no data' => '暂无',
 ];

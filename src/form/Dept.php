@@ -13,7 +13,7 @@ class Dept extends Form
         '~Phone',
         '@Email',
         '@Status',
-        '~IsVirtual',
+        '~Virtual',
         '~Leader',
         '@Desc',
         '@SubmitReset',
