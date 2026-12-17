@@ -88,7 +88,6 @@ return [
     'guest' => [
         'user' => [
             'login',
-            'captcha',
 			'emailcode',
 			'captchadata',
 			'captchacheck',

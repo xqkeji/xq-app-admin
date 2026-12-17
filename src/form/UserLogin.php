@@ -30,7 +30,7 @@ class UserLogin extends Form
 			'template'=>'@AdminLogin',
 		],
 		[
-			'~Captcha',
+			'@Captcha',
 			'vars'=>[
 				'icon'=>'bi bi-file-code-fill',
 			],

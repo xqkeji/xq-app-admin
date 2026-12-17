@@ -57,6 +57,7 @@
         "xqkeji/xq-res-overlayscrollbars":"^1.0",
         "xqkeji/xq-res-slide-captcha":"^1.0",
         "xqkeji/xq-res-click-captcha":"^1.0",
+		"xqkeji/xq-res-image-captcha":"^1.0",
         "xqkeji/xq-res-admin-layout":"^1.0",
         "xqkeji/xq-res-admin-page":"^1.0",
         "xqkeji/xq-res-tab-form":"^1.0",
