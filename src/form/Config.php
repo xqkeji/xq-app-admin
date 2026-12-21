@@ -64,6 +64,11 @@ class Config extends TabForm
 					'text'=>'开启邮箱验证码',
 				],
 				[
+					'@SwitchCheck',
+					'name'=>'two_factor_open',
+					'text'=>'开启用户二次验证',
+				],
+				[
 					'$Radio',
 					'name'=>'captcha_type',
 					'text'=>'普通验证码类型',

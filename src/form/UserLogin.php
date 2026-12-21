@@ -49,6 +49,18 @@ class UserLogin extends Form
 			],
 			'template'=>'@AdminLogin',
 		],
+		// 二次验证口令：框架元素 $Twofactor 自带校验器，且只在后台开关打开时才渲染，
+		// 关掉时元素连同校验器一起不进表单，站点不需要再写 vt
+		[
+			'$Twofactor',
+			'vars'=>[
+				'icon'=>'bi bi-shield-lock-fill',
+			],
+			'attrs'=>[
+				'placeholder'=>'请输入二次验证码',
+			],
+			'template'=>'@AdminLogin',
+		],
 		'@Csrf',
 		[
 			'$Submit',

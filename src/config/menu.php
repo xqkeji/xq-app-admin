@@ -67,6 +67,11 @@ return [
                 'icon' => 'bi bi-key-fill',
             ],
             [
+                'url' => 'user/twofactor',
+                'title' => '二次验证',
+                'icon' => 'bi bi-shield-lock-fill',
+            ],
+            [
                 'url' => 'user/logout',
                 'title' => '退出登录',
                 'class' => 'xq-logout',

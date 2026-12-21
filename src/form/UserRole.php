@@ -29,9 +29,17 @@ class UserRole extends TabForm
 			'text'=>'授权信息',
 			'el'=>[
 				'@Auth',
-				'@Csrf',
 			],
 		],
+		[
+			'$Tab',
+			'name'=>'role_scope',
+			'text'=>'数据权限',
+			'el'=>[
+				'@Scope',
+			],
+		],
+		'@Csrf',
 		'@SubmitReset'
 	];
 }

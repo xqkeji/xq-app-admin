@@ -26,9 +26,18 @@ class User extends TabForm
 			'name'=>'user_auth',
 			'el'=>[
 				'@Auth',
-				'@Csrf',
+				
 			],
 		],
+		[
+			'$Tab',
+			'text'=>'数据权限',
+			'name'=>'user_scope',
+			'el'=>[
+				'@Scope',
+			],
+		],
+		'@Csrf',
 		'@SubmitReset',
 	];
 	public function beforeBind()

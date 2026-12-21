@@ -67,6 +67,7 @@ return [
                 'change_password',
                 'index',
                 'logout',
+                'twofactor',
             ],
             'admin' => [
                 'welcome',
@@ -91,6 +92,7 @@ return [
 			'emailcode',
 			'captchadata',
 			'captchacheck',
+			'twofactorcheck',
         ],
         'install' => [
             'index',
