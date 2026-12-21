@@ -7,9 +7,20 @@ class User extends Table
 	protected $foot='@Foot';
 	protected $el = [
 		'@Id',
-		'@Username',
-		'@Fullname',
+		[
+			'@Username',
+			'attrs'=>[
+				'style'=>'min-width:150px;width:150px;',
+			],
+		],
+		[
+			'@Fullname',
+			'attrs'=>[
+				'style'=>'min-width:150px;width:150px;',
+			],
+		],
 		'@Email',
+		'~SelectDept',
 		'@SwitchCheck',
 		[
 			'@Name',

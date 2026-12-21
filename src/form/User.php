@@ -15,6 +15,7 @@ class User extends TabForm
 				'~ConfirmPassword',
 				'@Fullname',
 				'@Email',
+				'~SelectDept',
 				'@SwitchCheck',
 				'@Roles',
 			]
