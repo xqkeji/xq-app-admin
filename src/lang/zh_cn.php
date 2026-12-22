@@ -221,4 +221,5 @@ return [
 	'scope only set' => '仅显示已设范围',
 	'二次验证' => '二次验证',
 	'解绑二次验证' => '解绑二次验证',
+	'admin module user twofactorunbind auth' => '解绑二次验证',
 ];
