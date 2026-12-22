@@ -50,6 +50,9 @@ return [
 	'admin user twofactor title' => '二次验证',
 	'admin user twofactor success' => '二次验证设置已更新',
 	'admin user twofactor failed' => '二次验证设置更新失败',
+	'admin user twofactorunbind title' => '解绑二次验证',
+	'admin user twofactorunbind success' => '已解绑该账号的二次验证',
+	'admin user twofactorunbind failed' => '解绑失败，请稍后重试',
 	'admin email admin title' => '邮箱账号管理',
 	'admin email add title' => '添加邮箱账号',
 	'admin email edit title' => '编辑邮箱账号',
@@ -217,4 +220,5 @@ return [
 	'scope search' => '搜索动作名 / 控制器',
 	'scope only set' => '仅显示已设范围',
 	'二次验证' => '二次验证',
+	'解绑二次验证' => '解绑二次验证',
 ];

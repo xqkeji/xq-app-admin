@@ -3,6 +3,26 @@ return [
     'admin' => [
         'title' => '系统管理',
         'children' => [
+			[
+                'url' => 'dept/admin',
+                'title' => '部门管理',
+                'icon' => 'bi bi-building',
+            ],
+            [
+                'url' => 'user/admin',
+                'title' => '管理员管理',
+                'icon' => 'bi bi-person-fill',
+            ],
+            [
+                'url' => 'user_role/admin',
+                'title' => '角色管理',
+                'icon' => 'bi bi-people-fill',
+            ],
+            [
+                'url' => 'loger/admin',
+                'title' => '日志管理',
+                'icon' => 'bi bi-activity',
+            ],
             [
                 'url' => 'config/update_config',
                 'title' => '系统配置',
@@ -23,26 +43,7 @@ return [
                 'title' => '更新缓存',
                 'icon' => 'bi bi-arrow-repeat',
             ],
-            [
-                'url' => 'dept/admin',
-                'title' => '部门管理',
-                'icon' => 'bi bi-building',
-            ],
-            [
-                'url' => 'user/admin',
-                'title' => '管理员管理',
-                'icon' => 'bi bi-person-fill',
-            ],
-            [
-                'url' => 'user_role/admin',
-                'title' => '角色管理',
-                'icon' => 'bi bi-people-fill',
-            ],
-            [
-                'url' => 'loger/admin',
-                'title' => '日志管理',
-                'icon' => 'bi bi-activity',
-            ],
+            
             [
                 'url' => '#',
                 'title' => '附件管理',
@@ -70,6 +71,11 @@ return [
                 'url' => 'user/twofactor',
                 'title' => '二次验证',
                 'icon' => 'bi bi-shield-lock-fill',
+            ],
+			[
+                'url' => 'user/twofactorunbind',
+                'title' => '解绑二次验证',
+                'icon' => 'bi bi-shield-slash-fill',
             ],
             [
                 'url' => 'user/logout',

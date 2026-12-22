@@ -9,6 +9,7 @@ return [
                 'delete',
                 'change',
                 'b_delete',
+                'twofactorunbind',
             ],
             'user_role' => [
                 'admin',
