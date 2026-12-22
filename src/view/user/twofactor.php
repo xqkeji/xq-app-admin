@@ -24,23 +24,22 @@ $this->setMainView("admin");
 		<?php
 	  }elseif(!empty($twofactorUri)){
 		?>
-		<div class="row g-4 xq-twofactor-setup" data-uri="<?=htmlspecialchars($twofactorUri)?>" data-secret="<?=htmlspecialchars($twofactorSecret)?>">
-		  <div class="col-12 col-md-auto">
-			<div class="xq-twofactor-qr border rounded bg-white p-2"></div>
-		  </div>
-		  <div class="col">
-			<ol class="xq-twofactor-steps">
-			  <li>先装一个验证器 App：安卓在手机自带的应用商店搜「Authenticator」，装微软发布的那个（商店里可能显示成「微软身份验证器」，搜带 Microsoft 的全名或中文名反而搜不到）；iPhone 不用装，系统自带的「密码」App（iOS 15 及以上）里就有「添加验证码」。Google Authenticator 只走 Google Play，国内手机自带的商店一般搜不到。</li>
-			  <li>在验证器 App 里选「添加」，再选「扫描二维码」对准左边的码。</li>
-			  <li>不方便扫码就选「手动输入 / 输入设置密钥」，把下面的密钥整串粘贴进去，账户名随意，类型选「基于时间」。</li>
-			  <li>App 每 30 秒换一个 6 位口令。填当前这个口令和你的登录密码，点「确认绑定」才会写入账号。</li>
-			</ol>
-			<div class="xq-twofactor-secret">
-			  <span class="xq-twofactor-secret-label">密钥</span>
-			  <code class="xq-twofactor-secret-value"><?=$twofactorSecret?></code>
-			  <button type="button" class="btn btn-sm btn-outline-secondary xq-twofactor-copy" hidden>复制</button>
+		<div class="form-group row align-items-start px-3 xq-twofactor-setup" data-uri="<?=htmlspecialchars($twofactorUri)?>" data-secret="<?=htmlspecialchars($twofactorSecret)?>">
+		  <div class="col-12 col-md-2"></div>
+		  <div class="col-12 col-md-4 text-center">
+			<div class="xq-twofactor-qr border rounded bg-white p-2 d-inline-block"></div>
+			<div class="xq-twofactor-steps mt-2">
+			  <div>打开手机验证器 App，选「添加」再选「扫描二维码」，对准上面的码。</div>
+			  <div class="text-muted small">安卓在自带应用商店搜「Authenticator」装微软那款；iPhone 用系统「密码」App 里的「添加验证码」。</div>
 			</div>
-			<p class="text-muted small mb-0">密钥是这页临时生成的一串随机数（Base32 编码，32 位字符＝160 位随机），验证器 App 用它按当前时间算出口令，服务端拿同一串核对；左边的二维码装的就是它。没点「确认绑定」之前它只存在你的会话里，刷新本页也不会换；绑定成功后密钥才落库。</p>
+			<details class="xq-twofactor-secret mt-2 text-start">
+			  <summary class="text-muted small">扫不了码？手动输入密钥</summary>
+			  <div class="mt-1">
+				<span class="xq-twofactor-secret-label">密钥</span>
+				<code class="xq-twofactor-secret-value"><?=$twofactorSecret?></code>
+				<button type="button" class="btn btn-sm btn-outline-secondary xq-twofactor-copy" hidden>复制</button>
+			  </div>
+			</details>
 		  </div>
 		</div>
 		<?php

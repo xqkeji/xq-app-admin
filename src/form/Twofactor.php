@@ -33,6 +33,7 @@ class Twofactor extends Form
 		[
 			'@Submit',
 			'name'=>'bind',
+			'template'=>'@row',
 			'attrs'=>[
 				'value'=>'确认绑定',
 			],
@@ -40,6 +41,7 @@ class Twofactor extends Form
 		[
 			'@Submit',
 			'name'=>'unbind',
+			'template'=>'@row',
 			'attrs'=>[
 				'value'=>'解除绑定',
 				'class'=>'btn btn-outline-danger',
