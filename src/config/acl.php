@@ -95,8 +95,5 @@ return [
 			'captchacheck',
 			'twofactorcheck',
         ],
-        'install' => [
-            'index',
-        ],
     ],
 ];
