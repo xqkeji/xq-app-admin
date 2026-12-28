@@ -3,6 +3,12 @@
 按版本记录本项目的变更，新版本在上。
 段落由 `bin/release.sh` 在打标签时按提交记录自动生成，需要补充说明可以直接改这个文件。
 
+## v1.3.28 - 2026-12-28
+
+### 修复
+
+- guest 的 acl 不再登记 install/index —— 包里没有 install 控制器（src/controller/ 下只有 Doc 等 14 个），访客打开 /admin/install/index 会走到 mvc\Controller 的 runDefaultAction 兜底… (`25b2b37`)
+
 ## v1.3.27 - 2026-12-22
 
 ### 修复
