@@ -28,7 +28,10 @@ class Dept
         if ($leader === null) {
             return true;
         }
-        $model->leader = Leader::parse($leader);
+        // 用 data() 直写而不是 $model->leader=：setAttr 有「同字段只写一次」的闸门
+        // （xqkeji/mongodb/Model.zep:1313），绑定阶段写过 leader 之后这里再赋值会被静默丢弃。
+        // 差分入库看的是 data 与 origin（Model.zep:1275-1284），直写照样落库。
+        $model->data('leader', Leader::parse($leader));
         return true;
     }
 }
